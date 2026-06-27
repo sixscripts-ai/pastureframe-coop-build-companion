@@ -1,13 +1,26 @@
 import express from "express";
 import path from "path";
 import { createServer as createViteServer } from "vite";
+import { handleProjectStateRequest } from "./src/server/projectStateService";
 
 async function startServer() {
   const app = express();
-  const PORT = 8888;
+  const PORT = Number(process.env.PORT || 8888);
+
+  app.use(express.json({ limit: "2mb" }));
 
   app.get("/api/health", (req, res) => {
     res.json({ status: "ok" });
+  });
+
+  app.all("/api/project-state", async (req, res) => {
+    const result = await handleProjectStateRequest({
+      method: req.method,
+      headers: req.headers,
+      body: req.body,
+    });
+
+    res.status(result.status).json(result.json);
   });
 
   if (process.env.NODE_ENV !== "production") {
