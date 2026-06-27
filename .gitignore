@@ -6,3 +6,11 @@ coverage/
 *.log
 .env*
 !.env.example
+.vercel
+
+# Local database and Vercel secrets
+.env.local
+.neon_database_url
+neon-local.env
+neon-project.json
+neon-projects.json
