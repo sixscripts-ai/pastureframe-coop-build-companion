@@ -1,0 +1,6 @@
+{
+  "name": "PastureFrame Coop Build Companion",
+  "description": "A practical web app to manage, verify, and prepare a 10x10 mobile chicken coop digital plan product for launch.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
